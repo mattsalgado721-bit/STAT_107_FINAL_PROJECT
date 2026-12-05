@@ -1,1 +1,3 @@
 load("/Users/srishravyakatukogula/Desktop/stat 107/STAT_107_FINAL_PROJECT/12_DataSaving.RData")
+load("/Users/srishravyakatukogula/Desktop/stat 107/STAT_107_FINAL_PROJECT/12_DataSaving.RData")
+ls()
