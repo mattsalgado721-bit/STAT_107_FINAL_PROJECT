@@ -8,9 +8,11 @@ An additional R Markdown file with visualizations, with appropriate interpretati
 
 ## Tumor size vs. positive lymph nodes, colored by recurrence
 
-```{r}
+```{r setup, include=FALSE}
 
-library(tidyverse)
+knitr::opts_chunk\$set(echo = TRUE)
+source("00_requirements.R")
+
 cleaned_df <- read_csv("cleaned_clinical_data.csv") %>%
   mutate(Reccurance = factor(RFS_BOOL, levels = c(0,1),
                              labels = c("No Reccurance", "Recurrance")))
@@ -21,8 +23,9 @@ ggplot(cleaned_df, aes(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, color = Reccur
        x = "Tumor size",
        y = "Positive lymph nodes")
 
-
 ```
+
+
 
 ```{r}
 
