@@ -9,13 +9,15 @@ load("12_DataSaving.RData")
 
 ```{r}
 mortality_model <- glm(OS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS
-                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
+                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + OS_MONTHS
+                       + LYMPH_NODES_EXAMINED_POSITIVE , 
                        data = cleaned_clinical_data,
                        family = binomial)
-summary(mortality_full_model)
+summary(mortality_model)
 
 recurrence_model <- glm(RFS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS
-                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
+                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + RFS_MONTHS 
+                       + LYMPH_NODES_EXAMINED_POSITIVE,
                        data = cleaned_clinical_data,
                        family = binomial)
 summary(recurrence_model)
