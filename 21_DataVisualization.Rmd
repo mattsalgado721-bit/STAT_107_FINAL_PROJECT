@@ -9,10 +9,13 @@ An additional R Markdown file with visualizations, with appropriate interpretati
 ## Tumor size vs. positive lymph nodes, colored by recurrence
 
 ```{r setup, include=FALSE}
-
-knitr::opts_chunk\$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE)
 source("00_requirements.R")
+load("12_DataSaving.RData")
+```
 
+
+```{r}
 cleaned_df <- read_csv("cleaned_clinical_data.csv") %>%
   mutate(Reccurance = factor(RFS_BOOL, levels = c(0,1),
                              labels = c("No Reccurance", "Recurrance")))
