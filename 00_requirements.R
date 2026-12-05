@@ -5,3 +5,9 @@ if (!require(tidyverse)) {
   library(tidyverse)
 }
 
+if (!require(knitr)) {
+  install.packages("knitr")
+  library(knitr)
+}
+
+
