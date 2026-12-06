@@ -186,11 +186,6 @@ barplot(table(factor(cleaned_df$RFS_BOOL, levels = c (0,1))), main = "Distributi
 ```
 The bar plot shows the distribution of non-recurrence vs. recurrence. While non-recurrence patients do have a higher count than recurrence patients, both counts are relatively high. This supports the idea that even though recurrence is not common compared to non-recurrence, it's still a factor that should be considered more in depth.
 
-```{r}
-hist(cleaned_df$TUMOR_SIZE[cleaned_df$RFS_BOOL == 1], main = "Tumor Sizes of Patients with Reoccuring Cancer", xlab = "Tumor Size (mm)", ylab = "# of Patients", col = "cornflowerblue", breaks = 15)
-```
-The histogram shows the distribution of tumor sizes among patients who have experienced recurring breast cancer. The distribution is heavily right-skewed, (with few outliers) indicating that there is a correlation between smaller tumor size and # of patients with recurring cancer.
-
 
 
 ```{r}
