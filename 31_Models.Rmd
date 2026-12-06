@@ -9,18 +9,19 @@ load("12_DataSaving.RData")
 
 ```{r}
 mortality_model <- glm(OS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS
-                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + OS_MONTHS
-                       + LYMPH_NODES_EXAMINED_POSITIVE , 
+                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
                        data = cleaned_clinical_data,
                        family = binomial)
 summary(mortality_model)
+```
+The summary of the model reveals that estrogen receptor status, grade 3 tumors, tumor size, age at diagnosis of the patient, and the number of positive lymph nodes examined are variables that are statistically significant for predicting patient mortality (p < 0.05), whereas grade 2 tumors and tumor mutational burden are not statistically significant.
 
+```{r}
 recurrence_model <- glm(RFS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS
-                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + RFS_MONTHS 
-                       + LYMPH_NODES_EXAMINED_POSITIVE,
+                       + TUMOR_SIZE + AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
                        data = cleaned_clinical_data,
                        family = binomial)
 summary(recurrence_model)
 ```
-
+The summary of the model reveals that grade 3 tumors, tumor size, and the number of positive lymph nodes examined are variables that are statistically significant for predicting cancer recurrence (p < 0.05), whereas estrogen receptor status, grade 2 tumors, age at a diagnosis, and tumor mutational burden are not statistically significant.
 
