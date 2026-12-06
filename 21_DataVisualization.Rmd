@@ -110,7 +110,7 @@ pairs(numeric_cols,
       main = "Pairwise Relationships Colored by Recurrence Status (Pink = No Recurrence, Light Blue = Recurred)",
       cex.main = 0.9)
 ```
-This plot shows that most variable groups have heavy overlap, indicating that variables such as age and tumor mutational burden are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases at higher values, suggesting that it's a much stronger predictor than other variables. Recurrence free survival seems to have recurrence occurring in the lower number of months instead of the higher number of months, which may indicate it can be a strong predictor.
+This plot shows that most variable groups have heavy overlap, indicating that variables such as age and tumor mutational burden are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases at higher values, suggesting that it's a much stronger predictor than other variables.
 
 ```{r fig.width = 12, fig.height = 11.5}
 numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
