@@ -52,25 +52,28 @@ In this project, we analyze clinical and pathological data from the Molecular Ta
 * From the boxplots, we observed that mortality for breast cancer patients depends on factors such as tumor size (the smaller the tumor, the higher the chance of survival) and age at diagnosis (patients diagnosed under age 70 exhibited higher survival rates), providing critical context for evaluating long-term recurrence risk among survivors. Another boxplot showed the median tumor size for deceased patients versus living patients, showing that tumor size in general is a valuable variable for predicting recurrences.
 
 * We have found through scatterplots that when examining the count of patients' lymph nodes, there exists a positive and strong correlation with tumor size, suggesting that when there are higher counts of positive lymph nodes, the cancer itself is harder to contain since the larger count of positive lymph nodes and larger tumor sizes are typically associated with recurrence cases. Another boxplot explored a similar relationship: when comparing patients with no breast cancer recurrence to recurrence patients, the count of positive lymph nodes were lower for the non-recurrence patients, suggesting that the positive lymph node count could be another valid indicator of recurrence in breast cancer patients. 
-*From the stacked bar chart, we observed that there was a positive relationship between histologic tumor grade and the proportion of patients experiencing breast cancer recurrence. We are able to draw from this bar chart that higher tumor grade is associated with greater recurrence risk.
-
-* The PCA shows that patients with and without recurrence or mortality have large overlaps across several combined clinical and genetic features meaning that there is no one visual that can help separate and better understand a patient’s outcomes. A logistic regression model was used for this reason in order to predict the risk of recurrence more accurately. It revealed that grade 3 tumors, tumor size, and the number of positive lymph nodes examined are variables that are statistically significant for predicting cancer recurrence (p < 0.05),
+* From the stacked bar chart, we observed that there was a positive relationship between histologic tumor grade and the proportion of patients experiencing breast cancer recurrence. We are able to draw from this bar chart that higher tumor grade is associated with greater recurrence risk.
 
 * The pairwise scatterplot matrix and histogram more depict the overall importance of exploring recurrence cases and explore in general which variables might have more of an impact on predicting recurrence cases (such as positive lymph nodes and tumor size which showed better correlations) and while non-recurrence patients do have a higher count than recurrence patients, both counts are relatively high. This supports the idea that even though recurrence is not common compared to non-recurrence, it's still a factor that should be considered more in depth. 
+
+
+* The PCA shows that patients with and without recurrence or mortality have large overlaps across several combined clinical and genetic features meaning that there is no one visual that can help separate and better understand a patient’s outcomes. Two logistic regression models were used for this reason in order to predict mortality and the risk of recurrence more accurately.
 
 
 ## 4. Data
 * We sourced the data from <https://cbioportal.org> (the METABRIC study on cBioPortal) that targeted sequencing of primary breast tumors. After cleaning it up, our data set is 449 observations of 9 different variables. 
 * After cleaning up the data set, we decided on 9 variables to help answer our question. The variables and their significance are:
-    * **ER_STATUS**: Whether or not the tumor cells have estrogen. These types of tumors respond best to hormonal therapy and generally have a better outlook for treatment
-    * **GRADE**: The abnormality of the tumor under a microscope, a higher grade indicates faster growth and faster spread
-    * **TMB_NONSYNONYMOUS**: Stands for tumor mutation burden and is a count of how many protein-changing mutations the tumor has 
-    * **TUMOR_SIZE**: The size of the tumor at the time of diagnosis in mm
-    * **AGE_AT_DIAGNOSIS**: The age of the patient at the time of diagnosis
-    * **LYMPH_NODES_EXAMINED_POSITIVE**: The number of nearby lymph nodes that contained cancer, a higher number indicates that the cancer has spread 
-    * **OS_BOOL**: Stands for overall survival status and is for if the patient has died. 0 means that the patient is living and 1 means that the patient has passed away
-    * **RFS_BOOL**: Stands for recurrence-free survival status and is for if the cancer came back. 0 means that there was no recurrence and 1 means that there was a recurrence
-    * **Recurrence**: Whether or not there was a recurrence of the cancer
+    * **ER_STATUS**: Whether or not the tumor cells have estrogen. These types of tumors respond best to hormonal therapy and generally have a better outlook for treatment.
+    * **GRADE**: The abnormality of the tumor under a microscope, a higher grade indicates faster growth and faster spread.
+    * **TMB_NONSYNONYMOUS**: Stands for tumor mutation burden and is a count of how many protein-changing mutations the tumor has.
+    * **TUMOR_SIZE**: The size of the tumor at the time of diagnosis in mm.
+    * **AGE_AT_DIAGNOSIS**: The age of the patient at the time of diagnosis.
+    * **LYMPH_NODES_EXAMINED_POSITIVE**: The number of nearby lymph nodes that contained cancer, a higher number indicates that the cancer has spread.
+    * **OS_MONTHS**: The number of months that a patient survived.
+    * **OS_BOOL**: Stands for overall survival status and is for if the patient has died. 0 means that the patient is living and 1 means that the patient has passed away.
+    * **RFS_BOOL**: Stands for recurrence-free survival status and is for if the cancer came back. 0 means that there was no recurrence and 1 means that there was a recurrence.
+    * **RFS_MONTHS**: The number of months that a patient had recurrence free survival.
+    * **Recurrence**: Whether or not there was a recurrence of the cancer.
     
     
 ## 5. Visualization:
@@ -81,31 +84,6 @@ knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-1-1
 ```
 
 Our scatter plot of 'Tumor size vs. positive lymph nodes' with the data points differentiated by if there was recurrence or not suggest that recurrence is typically indicated by a larger tumor size and more positive lymph nodes.
-  
-```{r}
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-5-1.png")
-```
-
-Moreover, the box plot 'Positive lymph nodes by recurrence' suggest that 'No recurrence' has a smaller cluster of positive lymph nodes compared to 'Recurrence' that has a much larger cluster of positive lymph nodes. This box plot suggests that the larger the number of positive lymph nodes, the more likely there is to be a recurrence of the cancer.
-
-```{r}
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-6-1.png")
-```
-This stacked bar chart shows a positive relationship between histologic tumor grade and the proportion of patients experiencing breast cancer recurrence. It demonstrates that higher tumor grade is associated with greater recurrence risk.
-
-```{r}
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-8-1.png")
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-7-1.png")
-
-```
-This pairwise scatterplot matrix shows that most numeric predictors have a weak relationship with each other. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that they are a much stronger predictor than other factors. 
-
-```{r}
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-9-1.png")
-knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-9-2.png")
-
-```
-The "PCA of Clinical Predictors Colored by Recurrence Status" shows that patients who experienced recurrence (light blue) and those who did not (pink) heavily overlap near the center (`PC1` between `-2` and `2`), though recurrence cases become slightly more frequent as `PC1` increases. Similarly, the "PCA of Clinical Predictors Colored by Survival Status" shows an overlap between living (green) and deceased (red) patients, with deceased patients spreading slightly further along higher `PC1` and `PC2` values. Both plots share identical point coordinates because they project the same four standardized predictors (`TUMOR_SIZE`, `LYMPH_NODES_EXAMINED_POSITIVE`, `AGE_AT_DIAGNOSIS`, and `TMB_NONSYNONYMOUS`), changing only the outcome color mapping.
 
 ```{r}
 knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-10-1.png")
@@ -133,6 +111,31 @@ knitr::include_graphics("Project-Visualizations_files/figure-gfm/unnamed-chunk-5
 
 From the box plot, the median age for the deceased group is around 70 years while the median age for the living group is a little below 60 years. The IQR for the deceased group is at a higher position
 in the graph compared to the IQR for the living group. This suggest that age of diagnosis is feasible for use in predicting whether a patient is likely to experience death.
+  
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-5-1.png")
+```
+
+The box plot 'Positive lymph nodes by recurrence' suggest that 'No recurrence' has a smaller cluster of positive lymph nodes compared to 'Recurrence' that has a much larger cluster of positive lymph nodes. This box plot suggests that the larger the number of positive lymph nodes, the more likely there is to be a recurrence of the cancer.
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-6-1.png")
+```
+This stacked bar chart shows a positive relationship between histologic tumor grade and the proportion of patients experiencing breast cancer recurrence. It demonstrates that higher tumor grade is associated with greater recurrence risk.
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-8-1.png")
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-7-1.png")
+
+```
+This pairwise scatterplot matrix shows that most numeric predictors have a weak relationship with each other. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that they are a much stronger predictor than other factors. 
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-9-1.png")
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-9-2.png")
+
+```
+The "PCA of Clinical Predictors Colored by Recurrence Status" shows that patients who experienced recurrence (light blue) and those who did not (pink) heavily overlap near the center (`PC1` between `-2` and `2`), though recurrence cases become slightly more frequent as `PC1` increases. Similarly, the "PCA of Clinical Predictors Colored by Survival Status" shows an overlap between living (green) and deceased (red) patients, with deceased patients spreading slightly further along higher `PC1` and `PC2` values. Both plots share identical point coordinates because they project the same four standardized predictors (`TUMOR_SIZE`, `LYMPH_NODES_EXAMINED_POSITIVE`, `AGE_AT_DIAGNOSIS`, and `TMB_NONSYNONYMOUS`), changing only the outcome color mapping.
 
 ## 6. Analysis
 To evaluate which clinical and genetic factors significantly predict breast cancer outcomes, we combined exploratory multivariate projections the pairwise scatterplot matrices and Principal Component Analysis (`prcomp()`) with two binary logistic regression models (`glm(..., family = binomial)`): one predicting patient mortality (`OS_BOOL`) and one predicting cancer recurrence (`RFS_BOOL`). 
@@ -144,7 +147,7 @@ Prior to regression modeling, the pairwise scatterplot matrices (`pairs()`) demo
 
 **Mortality Model:**
 ```{r}
-knitr::kable(mortality_summary$coefficients,
+knitr::kable(round(mortality_summary$coefficients, 3),
              caption = "Overall Morality Logistic Regression Results")
 ```
 
@@ -153,27 +156,29 @@ The summary of the mortality model reveals that estrogen receptor status (`ER_ST
 **Recurrence Model:**
 
 ```{r}
-knitr::kable(recurrence_summary$coefficients,
+knitr::kable(round(recurrence_summary$coefficients, 3),
              caption = "Cancer Recurrence Logistic Regression Results")
 ```
 
 The summary of the recurrence model reveals that grade 3 tumors (`GRADE`), tumor size (`TUMOR_SIZE`), and the number of positive lymph nodes examined (`LYMPH_NODES_EXAMINED_POSITIVE`) are statistically significant predictors of cancer recurrence ($p < 0.05$), whereas estrogen receptor status, grade 2 tumors, age at diagnosis, and tumor mutational burden are not statistically significant.
 
 **Model Fit & Assumptions:**  
-Both models meet the basic rules for logistic regression: the outcomes (OS_BOOL and RFS_BOOL) are strictly binary (0 or 1), each row represents a separate patient, and the pairwise scatterplots show that our predictors are not overly correlated with each other. As shown in Table 3, the accuracy and AIC scores confirm that combining these clinical features predicts patient reccurence better than a baseline model with no predictors.
+Both models meet the basic rules for logistic regression: the outcomes (OS_BOOL and RFS_BOOL) are strictly binary (0 or 1), each row represents a separate patient, and the pairwise scatterplots show that our predictors are not overly correlated with each other. As shown in Table 3, the models reveal which clinical and genetic variables are statistically significant for predicting mortality and recurrence.
 
   
 ## 7. Conclusions
-Our exploratory visualizations, PCA projections, and logistic regression models demonstrate that routine clinical pathology metrics—particularly **positive lymph node count, tumor grade, tumor size, and age at diagnosis** provide predictive signals for breast cancer recurrence and mortality, whereas tumor mutational burden (`TMB_NONSYNONYMOUS`) alone shows weaker standalone predictive power. While both PCAs revealed substantial overlap across clinical features, logistic regression models successfully combined these predictors to better understand patient outcomes.
+While both PCAs revealed substantial overlap across clinical features, logistic regression models successfully combined these predictors to better understand a patient’s recurrence.
+Through our regression models we’ve found that estrogen receptor status, grade 3 tumors, tumor size, age  at diagnosis of the patient, and the positive lymph node count are statistically significant for predicting patient mortality. Grade 3 tumors, tumor size, and the number of positive lymph nodes examined are variables that are statistically significant for predicting cancer recurrence. 
 
-A key limitation of this project is the absence of treatment adherence and follow-up dates in our cleaned subset. Future work could incorporate survival time-to-event modeling and cross-validation to further refine a patient's risk of reccurence. 
+An interesting finding we discovered was that variables not directly having a connection to the tumors themselves could have a part in predicting recurrences such as positive/negative estrogen receptors and lymph nodes alongside the physical aspects of the tumor. 
 
+A key limitation of this project is the absence of follow-up data in our cleaned data. Future work could incorporate the follow-up data to refine a patient’s risk of recurrence and find more data relating to the details/variable info of the patients with recurring breast cancer.
 
 ## Contributions
   * Member 1 - Sri
     * Worked on the writing that explained our project details and created visuals ('Tumor size vs. positive lymph nodes' and 'Positive lymph nodes by recurrence') that could help describe the relationship between several variables. The scatter plots could serve as supporting visuals for why there may or may not be relationships between the variables and will be further analyzed with models to better understand what the scatter plots could indicate. Defined the variables being used in the project and their significance to understanding our topic. Created the visuals "Proportion of Cancer Recurrence by Tumor Grade", "Pairwise Relationships Colored by Recurrence Status", "PCA of All Clinical & Genetic Predictors (by Recurrence)", and "PCA of All Clinical & Genetic Predictors (by Survival)" to better visualize how different factors help us answer our question. 
   * Member 2 - Matthew Salgado
-    * Worked on the writing that explained our project details and data cleaning, the abstract, introduction, analysis, future work, and adding the visual images to the final report. Created the two box plots comparing tumor size with overall survival and comparing. Created and ran the two logistic regression models and added their summaries into the final report. Also helped format the pair wise plot for recurrence and refined the analysis. Created the pair wise plot for overall survival and wrote the analysis.
+    * Worked on the writing that explained our project details and data cleaning, the abstract, introduction, analysis, future work, and adding the visual images to the final report. Created the two box plots comparing tumor size with overall survival and comparing. Created and ran the two logistic regression models and added their summaries into the final report. Also helped format the pair wise plot for recurrence and refined the analysis. Created the pair wise plot for overall survival and wrote the analysis. Made necessary tweaks to the executive summary and the conclusion.
       age at diagnosis with overall survival respectively.
   * Member 3 - Janhavi Shelar
     * Worked on the executive summaries for each of the visuals + our goals, intro, and abstract for our observations and created bar plots to model recurrences cases and the relevance of the status of estrogen receptors (ER) when it comes to predicting recurrences, diagnosed with summaries, and versions of the readme. 
