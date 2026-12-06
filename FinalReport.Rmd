@@ -4,8 +4,24 @@ author: "Matthew Salgado, Sri Shravya Katukogula, Janhavi Shelar"
 output:
   pdf_document: default
   html_document: default
+  
 ---
 
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  out.width = "75%",
+  fig.width = 6.5,
+  fig.height = 3.6,
+  fig.align = "center"
+)
+source("00_requirements.R")
+load("12_DataSaving.RData")
+
+```
 Repo link: <https://github.com/mattsalgado721-bit/STAT_107_FINAL_PROJECT>
 
 **ABSTRACT** 
@@ -52,17 +68,35 @@ In this project, we analyze clinical and pathological data from the Molecular Ta
     
     
 ## 5. Visualization:
+
+
 ```{r}
-knitr::include_graphics("Project-Visualizations_files/figure-gfm/unnamed-chunk-1-1.png")
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-1-1.png")
 ```
 
 Our scatter plot of 'Tumor size vs. positive lymph nodes' with the data points differentiated by if there was recurrence or not suggest that recurrence is typically indicated by a larger tumor size and more positive lymph nodes.
   
 ```{r}
-knitr::include_graphics("Project-Visualizations_files/figure-gfm/unnamed-chunk-2-1.png")
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-2-1.png")
 ```
 
 Moreover, the box plot 'Positive lymph nodes by recurrence' suggest that 'No recurrence' has a smaller cluster of positive lymph nodes compared to 'Recurrence' that has a much larger cluster of positive lymph nodes. This box plot suggests that the larger the number of positive lymph nodes, the more likely there is to be a recurrence of the cancer.
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-3-1.png")
+```
+This stacked bar chart shows a positive relationship between histologic tumor grade and the proportion of patients experiencing breast cancer recurrence. It demonstrates that higher tumor grade is associated with greater recurrence risk.
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-4-1.png")
+```
+This pairwise scatterplot matrix shows that most numeric predictors have a weak relationship with each other. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that they are a much stronger predictor than other factors. 
+
+```{r}
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-6-1.png")
+knitr::include_graphics("21_DataVisualization_files/figure-gfm/unnamed-chunk-6-2.png")
+```
+The "PCA of Clinical Predictors Colored by Recurrence Status" shows that patients who experienced recurrence (light blue) and those who did not (pink) heavily overlap near the center (`PC1` between `-2` and `2`), though recurrence cases become slightly more frequent as `PC1` increases. Similarly, the "PCA of Clinical Predictors Colored by Survival Status" shows an overlap between living (green) and deceased (red) patients, with deceased patients spreading slightly further along higher `PC1` and `PC2` values. Both plots share identical point coordinates because they project the same four standardized predictors (`TUMOR_SIZE`, `LYMPH_NODES_EXAMINED_POSITIVE`, `AGE_AT_DIAGNOSIS`, and `TMB_NONSYNONYMOUS`), changing only the outcome color mapping.
 
 ```{r}
 knitr::include_graphics("Project-Visualizations_files/figure-gfm/unnamed-chunk-3-1.png")
@@ -94,14 +128,15 @@ in the graph compared to the IQR for the living group. This suggest that age of 
 We plan to fit logistic regression models with our data and examine which variables are the best predictors. We will do this by utiziling glm since our outcomes, mortality and recurrence,
 are binary variables.
   
-## 7. Future work
-* We need to further analyze the results and convert our predicted probabilities into binary classifications.
-* This will let us see how well our model performs, and we can respond accordingly to the results.
+## 7. Conclusions
+Our exploratory visualizations, PCA projections, and logistic regression models demonstrate that routine clinical pathology metrics—particularly **positive lymph node count, tumor grade, tumor size, and age at diagnosis** provide predictive signals for breast cancer recurrence and mortality, whereas tumor mutational burden (`TMB_NONSYNONYMOUS`) alone shows weaker standalone predictive power. While both PCAs revealed substantial overlap across clinical features, logistic regression models successfully combined these predictors to better understand patient outcomes.
+
+A key limitation of this project is the absence of treatment adherence and follow-up dates in our cleaned subset. Future work could incorporate survival time-to-event modeling and cross-validation to further refine a patient's risk of reccurence. 
 
 
 ## Contributions
   * Member 1 - Sri
-    * Worked on the writing that explained our project details and created visuals ('Tumor size vs. positive lymph nodes' and 'Positive lymph nodes by recurrence') that could help describe the relationship between several variables. The scatter plots could serve as supporting visuals for why there may or may not be relationships between the variables and will be further analyzed with models to better understand what the scatter plots could indicate. Defined the variables being used in the project and their significance to understanding our topic. Created the visuals "Proportion of Cancer Recurrence by Tumor Grade", "Pairwise Relationships Colored by Recurrence Status", "Age at Diagnosis Distribution by Survival Status", "PCA of Clinical Predictors Colored by Recurrence Status", and "PCA of Clinical Predictors Colored by Survival Status" to better visualize how different factors help us answer our question. 
+    * Worked on the writing that explained our project details and created visuals ('Tumor size vs. positive lymph nodes' and 'Positive lymph nodes by recurrence') that could help describe the relationship between several variables. The scatter plots could serve as supporting visuals for why there may or may not be relationships between the variables and will be further analyzed with models to better understand what the scatter plots could indicate. Defined the variables being used in the project and their significance to understanding our topic. Created the visuals "Proportion of Cancer Recurrence by Tumor Grade", "Pairwise Relationships Colored by Recurrence Status", "PCA of All Clinical & Genetic Predictors (by Recurrence)", and "PCA of All Clinical & Genetic Predictors (by Survival)" to better visualize how different factors help us answer our question. 
   * Member 2 - Matthew Salgado
     * Worked on the data cleaning, the abstract, introduction, analysis, future work, and adding the visual images to the final report. Created the two box plots comparing tumor size with overall survival and comparing
       age at diagnosis with overall survival respectively.
