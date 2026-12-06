@@ -106,6 +106,7 @@ ggplot(cleaned_clinical_data, aes(x = LYMPH_NODES_EXAMINED_POSITIVE, y = RFS_BOO
 
 
 ```
+This logistic regression curve illustrates how the predicted probability of breast cancer recurrence rises sharply as the number of positive lymph nodes increases. It further reinforces positive lymph node count as a primary indicator of recurrence risk.
 
 ```{r}
 # histograms
