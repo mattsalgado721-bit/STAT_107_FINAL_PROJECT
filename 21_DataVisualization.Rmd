@@ -45,8 +45,16 @@ Our scatter plot of 'Tumor size vs. positive lymph nodes' with the data points c
 
 ```{r}
 
-ggplot(cleaned_clinical_data, aes(x = factor(GRADE), fill = factor(RFS_BOOL, labels = c("No Recurrence", "Recurrence")))) +
+ggplot(cleaned_clinical_data, aes(x = factor(GRADE), 
+                                  fill = factor(RFS_BOOL, labels = c("No Recurrence", "Recurrence")))) +
   geom_bar(position = "fill") +
+  geom_text(
+    aes(label = scales::percent(after_stat(count / tapply(count, x, sum)[x]), accuracy = 0.1)),
+    stat = "count",
+    position = position_fill(vjust = 0.5),
+    color = "white",
+    size = 3
+  ) +
   scale_fill_manual(values = c("hotpink2", "lightskyblue")) +
   labs(title = "Proportion of Cancer Recurrence by Tumor Grade",
        x = "Tumor Grade",
@@ -54,8 +62,9 @@ ggplot(cleaned_clinical_data, aes(x = factor(GRADE), fill = factor(RFS_BOOL, lab
        fill = "Outcome")
 
 
+
 ```
-This plot shows ?
+This plot shows a positive relationship between tumor grade and the proportion of patients experiencing breast cancer recurrence. Specifically, the recurrence rate increases steadily from roughly 13% in Grade 1 tumors to 28% in Grade 2 tumors, and reaches approximately 44% in Grade 3 tumors, demonstrating that a higher tumor grade is associated with a greater recurrence risk.
 
 ```{r}
 
