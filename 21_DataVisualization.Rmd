@@ -87,30 +87,6 @@ This plot shows ?
 
 ```{r}
 
-recurrence_model <- glm(
-  RFS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS + TUMOR_SIZE + 
-    AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
-  data = cleaned_clinical_data,
-  family = binomial
-)
-
-
-cleaned_clinical_data$rec_prob <- predict(recurrence_model, type = "response")
-
-ggplot(cleaned_clinical_data, aes(x = LYMPH_NODES_EXAMINED_POSITIVE, y = RFS_BOOL)) +
-  geom_jitter(height = 0.05, alpha = 0.4, color = "gray40") +
-  geom_smooth(method = "glm", method.args = list(family = "binomial"), color = "steelblue", se = TRUE) +
-  labs(title = "Logistic Regression Fit: Recurrence Probability vs. Positive Lymph Nodes",
-       x = "Positive Lymph Nodes",
-       y = "Probability of Recurrence")
-
-
-```
-This logistic regression curve illustrates how the predicted probability of breast cancer recurrence rises sharply as the number of positive lymph nodes increases. It further reinforces positive lymph node count as a primary indicator of recurrence risk.
-
-
-```{r}
-
 numeric_vars <- cleaned_clinical_data %>%
   select(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, TMB_NONSYNONYMOUS)
 
