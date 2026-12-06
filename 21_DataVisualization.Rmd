@@ -37,9 +37,75 @@ ggplot(cleaned_df, aes(x = factor(RFS_BOOL, labels = c("No recurrence", "Recurre
   geom_boxplot() +
   labs(title = "Positive lymph nodes by recurrence",
        x = "", y = "Positive lymph nodes")
+
+
 ```
 
 Our scatter plot of 'Tumor size vs. positive lymph nodes' with the data points colored by recurrence suggest that recurrence tends to occur in patients with larger tumor sizes and more positive lymph nodes. Moreover, the box plot 'Positive lymph nodes by recurrence' shows that patients with no recurrence had a few to no positive lymph nodes while patients who did have recurrence had much higher counts and a larger spread across the boxplot. This suggests that the more positive lymph nodes that a patient has, the more likely that cancer is to reoccur. A possible explanation is that positive lymph nodes indicate that the cancer had already spread beyond the original tumor. Once spread, it's a lot harder to contain which helps explain the high likeliness of cancer. 
+
+```{r}
+
+ggplot(cleaned_clinical_data, aes(x = factor(GRADE), fill = factor(RFS_BOOL, labels = c("No Recurrence", "Recurrence")))) +
+  geom_bar(position = "fill") +
+  scale_fill_manual(values = c("hotpink2", "lightskyblue")) +
+  labs(title = "Proportion of Cancer Recurrence by Tumor Grade",
+       x = "Tumor Grade",
+       y = "Proportion of Patients",
+       fill = "Outcome")
+
+
+```
+This plot shows ?
+
+```{r}
+
+numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
+                                        "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS")]
+
+pairs(numeric_cols,
+      col = ifelse(cleaned_clinical_data$RFS_BOOL == 1, "lightskyblue", "hotpink2"),
+      pch = 19,
+      main = "Pairwise Relationships Colored by Recurrence Status")
+
+
+```
+This plot shows that ?
+
+```{r}
+
+ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, labels = c("Living", "Deceased")))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Age at Diagnosis Distribution by Survival Status",
+       x = "Age at Diagnosis (Years)",
+       y = "Density",
+       fill = "Survival Status")
+
+
+```
+This plot shows ?
+
+
+```{r}
+
+recurrence_model <- glm(
+  RFS_BOOL ~ ER_STATUS + GRADE + TMB_NONSYNONYMOUS + TUMOR_SIZE + 
+    AGE_AT_DIAGNOSIS + LYMPH_NODES_EXAMINED_POSITIVE,
+  data = cleaned_clinical_data,
+  family = binomial
+)
+
+
+cleaned_clinical_data$rec_prob <- predict(recurrence_model, type = "response")
+
+ggplot(cleaned_clinical_data, aes(x = LYMPH_NODES_EXAMINED_POSITIVE, y = RFS_BOOL)) +
+  geom_jitter(height = 0.05, alpha = 0.4, color = "gray40") +
+  geom_smooth(method = "glm", method.args = list(family = "binomial"), color = "steelblue", se = TRUE) +
+  labs(title = "Logistic Regression Fit: Recurrence Probability vs. Positive Lymph Nodes",
+       x = "Positive Lymph Nodes",
+       y = "Probability of Recurrence")
+
+
+```
 
 ```{r}
 # histograms
