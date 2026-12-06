@@ -16,7 +16,7 @@ summary(clinical_data)
 ```
 
 ```{r}
-relevant_cols <- c("ER_STATUS", "GRADE", "TMB_NONSYNONYMOUS", "TUMOR_SIZE", "AGE_AT_DIAGNOSIS", "LYMPH_NODES_EXAMINED_POSITIVE", "OS_STATUS", "RFS_STATUS")
+relevant_cols <- c("ER_STATUS", "GRADE", "TMB_NONSYNONYMOUS", "TUMOR_SIZE", "AGE_AT_DIAGNOSIS", "LYMPH_NODES_EXAMINED_POSITIVE", "OS_STATUS", "OS_MONTHS", "RFS_STATUS", "RFS_MONTHS")
 relevant_clinical_data <- clinical_data[, relevant_cols]
 
 missing <- is.na(relevant_clinical_data)

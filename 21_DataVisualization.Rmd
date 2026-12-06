@@ -8,9 +8,14 @@ An additional R Markdown file with visualizations, with appropriate interpretati
 
 ## Tumor size vs. positive lymph nodes, colored by recurrence
 
-```{r}
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+source("00_requirements.R")
+load("12_DataSaving.RData")
+```
 
-library(tidyverse)
+
+```{r}
 cleaned_df <- read_csv("cleaned_clinical_data.csv") %>%
   mutate(Reccurance = factor(RFS_BOOL, levels = c(0,1),
                              labels = c("No Reccurance", "Recurrance")))
@@ -21,8 +26,9 @@ ggplot(cleaned_df, aes(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, color = Reccur
        x = "Tumor size",
        y = "Positive lymph nodes")
 
-
 ```
+
+
 
 ```{r}
 
@@ -31,9 +37,97 @@ ggplot(cleaned_df, aes(x = factor(RFS_BOOL, labels = c("No recurrence", "Recurre
   geom_boxplot() +
   labs(title = "Positive lymph nodes by recurrence",
        x = "", y = "Positive lymph nodes")
+
+
 ```
 
 Our scatter plot of 'Tumor size vs. positive lymph nodes' with the data points colored by recurrence suggest that recurrence tends to occur in patients with larger tumor sizes and more positive lymph nodes. Moreover, the box plot 'Positive lymph nodes by recurrence' shows that patients with no recurrence had a few to no positive lymph nodes while patients who did have recurrence had much higher counts and a larger spread across the boxplot. This suggests that the more positive lymph nodes that a patient has, the more likely that cancer is to reoccur. A possible explanation is that positive lymph nodes indicate that the cancer had already spread beyond the original tumor. Once spread, it's a lot harder to contain which helps explain the high likeliness of cancer. 
+
+```{r}
+
+ggplot(cleaned_clinical_data, aes(x = factor(GRADE), 
+                                  fill = factor(RFS_BOOL, labels = c("No Recurrence", "Recurrence")))) +
+  geom_bar(position = "fill") +
+  geom_text(
+    aes(label = scales::percent(after_stat(count / tapply(count, x, sum)[x]), accuracy = 0.1)),
+    stat = "count",
+    position = position_fill(vjust = 0.5),
+    color = "white",
+    size = 3
+  ) +
+  scale_fill_manual(values = c("hotpink2", "lightskyblue")) +
+  labs(title = "Proportion of Cancer Recurrence by Tumor Grade",
+       x = "Tumor Grade",
+       y = "Proportion of Patients",
+       fill = "Outcome")
+
+
+
+```
+This plot shows a positive relationship between tumor grade and the proportion of patients experiencing breast cancer recurrence. Specifically, the recurrence rate increases steadily from roughly 13% in Grade 1 tumors to 28% in Grade 2 tumors, and reaches approximately 44% in Grade 3 tumors, demonstrating that a higher tumor grade is associated with a greater recurrence risk.
+
+```{r}
+
+numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
+                                        "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS")]
+
+pairs(numeric_cols,
+      col = ifelse(cleaned_clinical_data$RFS_BOOL == 1, "lightskyblue", "hotpink2"),
+      pch = 19,
+      main = "Pairwise Relationships Colored by Recurrence Status")
+
+
+```
+This plot shows that ?
+
+```{r}
+
+ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, labels = c("Living", "Deceased")))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Age at Diagnosis Distribution by Survival Status",
+       x = "Age at Diagnosis (Years)",
+       y = "Density",
+       fill = "Survival Status")
+
+
+```
+This plot shows ?
+
+```{r}
+
+numeric_vars <- cleaned_clinical_data %>%
+  select(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, TMB_NONSYNONYMOUS)
+
+pca_res <- prcomp(numeric_vars, scale. = TRUE)
+
+summary(pca_res)
+pca_res$rotation
+
+pca_df <- as.data.frame(pca_res$x) %>%
+  mutate(
+    Recurrence = factor(cleaned_clinical_data$RFS_BOOL, levels = c(0, 1),
+                        labels = c("No Recurrence", "Recurrence")),
+    Survival = factor(cleaned_clinical_data$OS_BOOL, levels = c(0, 1),
+                      labels = c("Living", "Deceased"))
+  )
+
+ggplot(pca_df, aes(x = PC1, y = PC2, color = Recurrence)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_color_manual(values = c("hotpink2", "lightskyblue")) +
+  labs(title = "PCA of Clinical Predictors Colored by Recurrence Status",
+       x = "Principal Component 1 (PC1)",
+       y = "Principal Component 2 (PC2)")
+
+ggplot(pca_df, aes(x = PC1, y = PC2, color = Survival)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_color_manual(values = c("seagreen3", "coral2")) +
+  labs(title = "PCA of Clinical Predictors Colored by Survival Status",
+       x = "Principal Component 1 (PC1)",
+       y = "Principal Component 2 (PC2)")
+
+
+```
+This PCA shows us, 
 
 ```{r}
 # histograms
