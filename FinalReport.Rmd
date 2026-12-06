@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 )
 source("00_requirements.R")
 load("12_DataSaving.RData")
-
+load("13_DataModelSummaries.RData")
 ```
 Repo link: <https://github.com/mattsalgado721-bit/STAT_107_FINAL_PROJECT>
 
@@ -149,10 +149,21 @@ Predictors included estrogen receptor status (`ER_STATUS`), tumor grade (`GRADE`
 **Pairwise Relationships & PCA Findings:**  
 Prior to regression modeling, the pairwise scatterplot matrices (`pairs()`) demonstrated weak linear correlation among most predictors, confirming that it wasn't a good predictor. Similarly, the PCA across all six standardized predictors showed substantial overlap between outcome groups along `PC1` and `PC2` with high-risk recurrence and deceased cases spreading slightly further toward higher `PC1` values. 
 
-**Mortality Model:**  
+**Mortality Model:**
+```{r}
+knitr::kable(mortality_summary$coefficients,
+             caption = "Overall Morality Logistic Regression Results")
+```
+
 The summary of the mortality model reveals that estrogen receptor status (`ER_STATUS`), grade 3 tumors (`GRADE`), tumor size (`TUMOR_SIZE`), age at diagnosis (`AGE_AT_DIAGNOSIS`), and the number of positive lymph nodes examined (`LYMPH_NODES_EXAMINED_POSITIVE`) are statistically significant predictors of patient mortality ($p < 0.05$), whereas grade 2 tumors and tumor mutational burden (`TMB_NONSYNONYMOUS`) are not statistically significant.
 
-**Recurrence Model:**  
+**Recurrence Model:**
+
+```{r}
+knitr::kable(recurrence_summary$coefficients,
+             caption = "Cancer Recurrence Logistic Regression Results")
+```
+
 The summary of the recurrence model reveals that grade 3 tumors (`GRADE`), tumor size (`TUMOR_SIZE`), and the number of positive lymph nodes examined (`LYMPH_NODES_EXAMINED_POSITIVE`) are statistically significant predictors of cancer recurrence ($p < 0.05$), whereas estrogen receptor status, grade 2 tumors, age at diagnosis, and tumor mutational burden are not statistically significant.
 
 **Model Fit & Assumptions:**  
@@ -169,7 +180,7 @@ A key limitation of this project is the absence of treatment adherence and follo
   * Member 1 - Sri
     * Worked on the writing that explained our project details and created visuals ('Tumor size vs. positive lymph nodes' and 'Positive lymph nodes by recurrence') that could help describe the relationship between several variables. The scatter plots could serve as supporting visuals for why there may or may not be relationships between the variables and will be further analyzed with models to better understand what the scatter plots could indicate. Defined the variables being used in the project and their significance to understanding our topic. Created the visuals "Proportion of Cancer Recurrence by Tumor Grade", "Pairwise Relationships Colored by Recurrence Status", "PCA of All Clinical & Genetic Predictors (by Recurrence)", and "PCA of All Clinical & Genetic Predictors (by Survival)" to better visualize how different factors help us answer our question. 
   * Member 2 - Matthew Salgado
-    * Worked on the writing that explained our project details and data cleaning, the abstract, introduction, analysis, future work, and adding the visual images to the final report. Created the two box plots comparing tumor size with overall survival and comparing
+    * Worked on the writing that explained our project details and data cleaning, the abstract, introduction, analysis, future work, and adding the visual images to the final report. Created the two box plots comparing tumor size with overall survival and comparing. Created and ran the two logistic regression models and added their summaries into the final report. Also helped format the pair wise plot for recurrence and refined the analysis. Created the pair wise plot for overall survival and wrote the analysis.
       age at diagnosis with overall survival respectively.
   * Member 3 - Janhavi Shelar
     * Worked on the executive summaries for each of the visuals + our goals, intro, and abstract for our observations and created bar plots to model recurrences cases and the relevance of the status of estrogen receptors (ER) when it comes to predicting recurrences, diagnosed with summaries, and versions of the readme. 
