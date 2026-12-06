@@ -135,8 +135,22 @@ From the box plot, the median age for the deceased group is around 70 years whil
 in the graph compared to the IQR for the living group. This suggest that age of diagnosis is feasible for use in predicting whether a patient is likely to experience death.
 
 ## 6. Analysis
-We plan to fit logistic regression models with our data and examine which variables are the best predictors. We will do this by utiziling glm since our outcomes, mortality and recurrence,
-are binary variables.
+To evaluate which clinical and genetic factors significantly predict breast cancer outcomes, we combined exploratory multivariate projections the pairwise scatterplot matrices and Principal Component Analysis (`prcomp()`) with two binary logistic regression models (`glm(..., family = binomial)`): one predicting patient mortality (`OS_BOOL`) and one predicting cancer recurrence (`RFS_BOOL`). 
+
+Predictors included estrogen receptor status (`ER_STATUS`), tumor grade (`GRADE`), tumor mutational burden (`TMB_NONSYNONYMOUS`), tumor size (`TUMOR_SIZE`), age at diagnosis (`AGE_AT_DIAGNOSIS`), and positive lymph node count (`LYMPH_NODES_EXAMINED_POSITIVE`). Follow-up duration variables (`OS_MONTHS` and `RFS_MONTHS`) were excluded from the regression models since it was data taken after the recurrance and our data was note focused on that. 
+
+**Pairwise Relationships & PCA Findings:**  
+Prior to regression modeling, the pairwise scatterplot matrices (`pairs()`) demonstrated weak linear correlation among most predictors, confirming that it wasn't a good predictor. Similarly, the PCA across all six standardized predictors showed substantial overlap between outcome groups along `PC1` and `PC2` with high-risk recurrence and deceased cases spreading slightly further toward higher `PC1` values. 
+
+**Mortality Model:**  
+The summary of the mortality model reveals that estrogen receptor status (`ER_STATUS`), grade 3 tumors (`GRADE`), tumor size (`TUMOR_SIZE`), age at diagnosis (`AGE_AT_DIAGNOSIS`), and the number of positive lymph nodes examined (`LYMPH_NODES_EXAMINED_POSITIVE`) are statistically significant predictors of patient mortality ($p < 0.05$), whereas grade 2 tumors and tumor mutational burden (`TMB_NONSYNONYMOUS`) are not statistically significant.
+
+**Recurrence Model:**  
+The summary of the recurrence model reveals that grade 3 tumors (`GRADE`), tumor size (`TUMOR_SIZE`), and the number of positive lymph nodes examined (`LYMPH_NODES_EXAMINED_POSITIVE`) are statistically significant predictors of cancer recurrence ($p < 0.05$), whereas estrogen receptor status, grade 2 tumors, age at diagnosis, and tumor mutational burden are not statistically significant.
+
+**Model Fit & Assumptions:**  
+Both models meet the basic rules for logistic regression: the outcomes (OS_BOOL and RFS_BOOL) are strictly binary (0 or 1), each row represents a separate patient, and the pairwise scatterplots show that our predictors are not overly correlated with each other. As shown in Table 3, the accuracy and AIC scores confirm that combining these clinical features predicts patient reccurence better than a baseline model with no predictors.
+
   
 ## 7. Conclusions
 Our exploratory visualizations, PCA projections, and logistic regression models demonstrate that routine clinical pathology metrics—particularly **positive lymph node count, tumor grade, tumor size, and age at diagnosis** provide predictive signals for breast cancer recurrence and mortality, whereas tumor mutational burden (`TMB_NONSYNONYMOUS`) alone shows weaker standalone predictive power. While both PCAs revealed substantial overlap across clinical features, logistic regression models successfully combined these predictors to better understand patient outcomes.
