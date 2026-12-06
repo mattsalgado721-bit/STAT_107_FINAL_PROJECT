@@ -83,6 +83,8 @@ with a greater recurrence risk.
 numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
                                         "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS")]
 
+
+colnames(numeric_cols) <- c("Tumor Size (mm)", "Pos. Lymph Nodes", "Age at Diagnosis", "TMB")
 pairs(numeric_cols,
       col = ifelse(cleaned_clinical_data$RFS_BOOL == 1, "lightskyblue", "hotpink2"),
       pch = 19,
@@ -90,7 +92,13 @@ pairs(numeric_cols,
 ```
 
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
-This plot shows that ?
+
+This plot shows that most factors have a weak linear relationship and
+are poor predictors of recurrence. However, panels involving positive
+lymph nodes and tumor size display a higher concentration of recurrence
+cases (light blue) at elevated values, meaning that they are a much
+stronger predictor than other factors.
+
 
 ``` r
 ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, labels = c("Living", "Deceased")))) +
@@ -102,7 +110,14 @@ ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, l
 ```
 
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
-This plot shows ?
+
+=======
+This plot shows a distinctive difference in distribution of age at
+diagnosis between living and deceased patients. Living patients (pink)
+peak around 50–60 years old, whereas deceased patients (blue) are
+heavily concentrated at older ages with a peak near 70–80 years old,
+indicating that older age at diagnosis is strongly associated with
+higher mortality rate.
 
 ``` r
 numeric_vars <- cleaned_clinical_data %>%
@@ -158,6 +173,7 @@ ggplot(pca_df, aes(x = PC1, y = PC2, color = Survival)) +
 ```
 
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-6-2.png)<!-- -->
+
 This PCA shows us,
 
 ``` r
@@ -188,6 +204,53 @@ hist(cleaned_df$TUMOR_SIZE[cleaned_df$RFS_BOOL == 1], main = "Tumor Sizes of Pat
 ```
 
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
+=======
+The “PCA of Clinical Predictors Colored by Recurrence Status” shows us,
+that patients who experienced recurrence (light blue) and those who did
+not (pink) heavily overlap near the center (PC1 between -2 and 2),
+though recurrence cases become slightly more frequent as PC1 increases.
+
+The “PCA of Clinical Predictors Colored by Survival Status” shows us, a
+similar pattern ofoverlap between living (green) and deceased (red)
+patients, with deceased patients spreading slightly further along higher
+PC1 and PC2 values.
+
+Both look virtually the same when placed on top of each other because
+they use the same four factors as the dataset (TUMOR_SIZE,
+LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, and TMB_NONSYNONYMOUS),
+and changing color for each PCA Recurrence Status and Survival Status
+
+``` r
+# histograms
+
+hist(cleaned_df$AGE_AT_DIAGNOSIS, main = "Distribution of Age at Breast Cancer Diagnosis", xlab = "Age at Diagnosis (Years)", ylab = "# of Patients", breaks = seq(20,100, by = 5), col = "cadetblue")
+```
+
+![](21_DataVisualization_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
+
+``` r
+hist(cleaned_df$TUMOR_SIZE, main = "Distribution of Breast Tumor Sizes", xlab = "Tumor Size (mm)", ylab = "# of Patients", col = "cadetblue1")
+```
+
+![](21_DataVisualization_files/figure-gfm/unnamed-chunk-7-2.png)<!-- -->
+The first histogram represents the distribution of age at breast cancer
+diagnosis, with a range from 20-100 years and a spacing of 20 years. The
+shape seems to be fairly symmetrical and balanced and centered in the
+middle. Most patients were diagnosed between 45 and 85 years old. There
+don’t seem to be any apparent outliers, the mode of the histogram for
+the relationship is uni-modal around 55-60 years with the number of
+patients reaching 60 within the sample. The second histogram represents
+the Distribution of breast tumor sizes diagnosis with a range from 0-150
+mm with spacing of 50 mm, though most tumors seem to be below 50 mm. The
+highest number of patients have tumor sizes of 20-40 mm. The shape is
+strongly right-skewed and there don’t seem to be many outliers; there is
+a possibility of larger tumor sizes around 150+ mm at the end of the
+histogram. The mode of the histogram for the relationship is 20-30 mm
+(unimodal) with the number of patients exceeding a count of 200 within
+the sample. Based on the histograms it is reasonable to assume that the
+chances of breast cancer reoccurring are higher if the individual is
+between ages 45-80, and tumor sizes between 20-30 mm are more apparent.
+
 
 ``` r
 boxplot(TUMOR_SIZE ~ OS_BOOL, 
@@ -198,7 +261,11 @@ boxplot(TUMOR_SIZE ~ OS_BOOL,
 legend("topleft", c("0 = Living", "1 = Deceased"), cex = 0.8)
 ```
 
+
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
+=======
+![](21_DataVisualization_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+
 From the boxplot, the median tumor size for deceased patients is larger
 than the median tumor size for living patients. THE IQR for the deceased
 group, starts at a higher tumor size and is much larger than the IQR for
@@ -214,7 +281,11 @@ boxplot(AGE_AT_DIAGNOSIS ~ OS_BOOL,
 legend("topleft", c("0 = Living", "1 = Deceased"), cex = 0.7)
 ```
 
+
 ![](21_DataVisualization_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
+=======
+![](21_DataVisualization_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
+
 From the boxplot, the median age for the deceased group is around 70
 years while the median age for the living group is a little below 60
 years. The IQR for the deceased group is at a higher position in the
