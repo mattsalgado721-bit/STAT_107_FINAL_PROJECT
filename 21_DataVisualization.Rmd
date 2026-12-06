@@ -77,30 +77,27 @@ pairs(numeric_cols,
       pch = 19,
       main = "Pairwise Relationships Colored by Recurrence Status")
 ```
-This plot shows that most factors have a weak linear relationship and are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that it's a much stronger predictor than other factors. 
+This plot shows that most factors have a weak linear relationship and are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that they are a much stronger predictor than other factors. 
+
 
 ```{r}
 
-ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, labels = c("Living", "Deceased")))) +
-  geom_density(alpha = 0.5) +
-  labs(title = "Age at Diagnosis Distribution by Survival Status",
-       x = "Age at Diagnosis (Years)",
-       y = "Density",
-       fill = "Survival Status")
+pca_input <- cleaned_clinical_data %>%
+  mutate(
+    ER_NUM = ifelse(ER_STATUS == "Positive" | ER_STATUS == 1, 1, 0),
+    GRADE_NUM = as.numeric(as.character(GRADE))
+  ) %>%
+  select(
+    TUMOR_SIZE,
+    LYMPH_NODES_EXAMINED_POSITIVE,
+    AGE_AT_DIAGNOSIS,
+    TMB_NONSYNONYMOUS,
+    GRADE_NUM,
+    ER_NUM
+  ) %>%
+  na.omit()
 
-
-```
-This plot shows a distinctive difference in distribution of age at diagnosis between living and deceased patients. Living patients (pink) peak around 50–60 years old, whereas deceased patients (blue) are heavily concentrated at older ages with a peak near 70–80 years old, indicating that older age at diagnosis is strongly associated with higher mortality rate.
-
-```{r}
-
-numeric_vars <- cleaned_clinical_data %>%
-  select(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, TMB_NONSYNONYMOUS)
-
-pca_res <- prcomp(numeric_vars, scale. = TRUE)
-
-summary(pca_res)
-pca_res$rotation
+pca_res <- prcomp(pca_input, scale. = TRUE)
 
 pca_df <- as.data.frame(pca_res$x) %>%
   mutate(
@@ -113,24 +110,23 @@ pca_df <- as.data.frame(pca_res$x) %>%
 ggplot(pca_df, aes(x = PC1, y = PC2, color = Recurrence)) +
   geom_point(alpha = 0.7, size = 2) +
   scale_color_manual(values = c("hotpink2", "lightskyblue")) +
-  labs(title = "PCA of Clinical Predictors Colored by Recurrence Status",
+  labs(title = "PCA of All Clinical & Genetic Predictors (by Recurrence)",
        x = "Principal Component 1 (PC1)",
        y = "Principal Component 2 (PC2)")
 
 ggplot(pca_df, aes(x = PC1, y = PC2, color = Survival)) +
   geom_point(alpha = 0.7, size = 2) +
   scale_color_manual(values = c("seagreen3", "coral2")) +
-  labs(title = "PCA of Clinical Predictors Colored by Survival Status",
+  labs(title = "PCA of All Clinical & Genetic Predictors (by Survival)",
        x = "Principal Component 1 (PC1)",
        y = "Principal Component 2 (PC2)")
 
-
 ```
-The "PCA of Clinical Predictors Colored by Recurrence Status" shows us, that patients who experienced recurrence (light blue) and those who did not (pink) heavily overlap near the center (PC1 between -2 and 2), though recurrence cases become slightly more frequent as PC1 increases.
+The PCA of All Clinical & Genetic Predictors (by Recurrence) shows us, that patients who experienced recurrence (light blue) and those who did not (pink) heavily overlap near the center (PC1 between -2 and 2), though recurrence cases become slightly more frequent as PC1 increases.
 
-The "PCA of Clinical Predictors Colored by Survival Status" shows us, a similar pattern ofoverlap between living (green) and deceased (red) patients, with deceased patients spreading slightly further along higher PC1 and PC2 values.
+The PCA of Clinical Predictors Colored by Survival Status shows us, a similar pattern of overlap between living (green) and deceased (red) patients, with deceased patients spreading slightly further along higher PC1 and PC2 values.
 
-Both look virtually the same when placed on top of each other because they use the same four factors as the dataset (TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, and TMB_NONSYNONYMOUS), and changing color for each PCA Recurrence Status and Survival Status
+Both look virtually the same when placed on top of each other because they use the same factors as the dataset (TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, TMB_NONSYNONYMOUS, GRADE, and ER_STATUS), changing color for each PCA Recurrence Status and Survival Status
 
 ```{r}
 # histograms
