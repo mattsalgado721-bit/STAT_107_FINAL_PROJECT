@@ -128,9 +128,10 @@ in the graph compared to the IQR for the living group. This suggest that age of 
 We plan to fit logistic regression models with our data and examine which variables are the best predictors. We will do this by utiziling glm since our outcomes, mortality and recurrence,
 are binary variables.
   
-## 7. Future work
-* We need to further analyze the results and convert our predicted probabilities into binary classifications.
-* This will let us see how well our model performs, and we can respond accordingly to the results.
+## 7. Conclusions
+Our exploratory visualizations, PCA projections, and logistic regression models demonstrate that routine clinical pathology metrics—particularly **positive lymph node count, tumor grade, tumor size, and age at diagnosis** provide predictive signals for breast cancer recurrence and mortality, whereas tumor mutational burden (`TMB_NONSYNONYMOUS`) alone shows weaker standalone predictive power. While both PCAs revealed substantial overlap across clinical features, logistic regression models successfully combined these predictors to better understand patient outcomes.
+
+A key limitation of this project is the absence of treatment adherence and follow-up dates in our cleaned subset. Future work could incorporate survival time-to-event modeling and cross-validation to further refine a patient's risk of reccurence. 
 
 
 ## Contributions
