@@ -84,7 +84,6 @@ ggplot(cleaned_clinical_data, aes(x = AGE_AT_DIAGNOSIS, fill = factor(OS_BOOL, l
 ```
 This plot shows ?
 
-
 ```{r}
 
 numeric_vars <- cleaned_clinical_data %>%
