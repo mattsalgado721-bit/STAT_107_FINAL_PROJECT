@@ -108,6 +108,43 @@ ggplot(cleaned_clinical_data, aes(x = LYMPH_NODES_EXAMINED_POSITIVE, y = RFS_BOO
 ```
 This logistic regression curve illustrates how the predicted probability of breast cancer recurrence rises sharply as the number of positive lymph nodes increases. It further reinforces positive lymph node count as a primary indicator of recurrence risk.
 
+
+```{r}
+
+numeric_vars <- cleaned_clinical_data %>%
+  select(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, AGE_AT_DIAGNOSIS, TMB_NONSYNONYMOUS)
+
+pca_res <- prcomp(numeric_vars, scale. = TRUE)
+
+summary(pca_res)
+pca_res$rotation
+
+pca_df <- as.data.frame(pca_res$x) %>%
+  mutate(
+    Recurrence = factor(cleaned_clinical_data$RFS_BOOL, levels = c(0, 1),
+                        labels = c("No Recurrence", "Recurrence")),
+    Survival = factor(cleaned_clinical_data$OS_BOOL, levels = c(0, 1),
+                      labels = c("Living", "Deceased"))
+  )
+
+ggplot(pca_df, aes(x = PC1, y = PC2, color = Recurrence)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_color_manual(values = c("hotpink2", "lightskyblue")) +
+  labs(title = "PCA of Clinical Predictors Colored by Recurrence Status",
+       x = "Principal Component 1 (PC1)",
+       y = "Principal Component 2 (PC2)")
+
+ggplot(pca_df, aes(x = PC1, y = PC2, color = Survival)) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_color_manual(values = c("seagreen3", "coral2")) +
+  labs(title = "PCA of Clinical Predictors Colored by Survival Status",
+       x = "Principal Component 1 (PC1)",
+       y = "Principal Component 2 (PC2)")
+
+
+```
+This PCA shows us, 
+
 ```{r}
 # histograms
 
