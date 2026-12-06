@@ -27,7 +27,37 @@ ggplot(cleaned_df, aes(TUMOR_SIZE, LYMPH_NODES_EXAMINED_POSITIVE, color = Reccur
        y = "Positive lymph nodes")
 
 ```
+```{r}
+# histograms
 
+hist(cleaned_df$AGE_AT_DIAGNOSIS, main = "Distribution of Age at Breast Cancer Diagnosis", xlab = "Age at Diagnosis (Years)", ylab = "# of Patients", breaks = seq(20,100, by = 5), col = "cadetblue")
+
+hist(cleaned_df$TUMOR_SIZE, main = "Distribution of Breast Tumor Sizes", xlab = "Tumor Size (mm)", ylab = "# of Patients", col = "cadetblue1")
+```
+The first histogram represents the distribution of age at breast cancer diagnosis, with a range from 20-100 years and a spacing of 20 years. The shape seems to be fairly symmetrical and balanced and centered in the middle. Most patients were diagnosed between 45 and 85 years old. There don’t seem to be any apparent outliers, the mode of the histogram for the relationship is uni-modal around 55-60 years with the number of patients reaching 60 within the sample. The second histogram represents the Distribution of breast tumor sizes diagnosis with a range from 0-150 mm with spacing of 50 mm, though most tumors seem to be below 50 mm. The highest number of patients have tumor sizes of 20-40 mm. The shape is strongly right-skewed and there don’t seem to be many outliers; there is a possibility of larger tumor sizes around 150+ mm at the end of the histogram. The mode of the histogram for the relationship is 20-30 mm (unimodal) with the number of patients exceeding a count of 200 within the sample.
+Based on the histograms it is reasonable to assume that the chances of breast cancer reoccurring are higher if the individual is between ages 45-80, and tumor sizes between 20-30 mm are more apparent.
+
+```{r}
+boxplot(TUMOR_SIZE ~ OS_BOOL, 
+        data = cleaned_df,
+        main = "Overall Survival vs. Tumor Size",
+        xlab = "Overall Survival",
+        ylab = "Tumor Size (mm)")
+legend("topleft", c("0 = Living", "1 = Deceased"), cex = 0.8)
+```
+From the boxplot, the median tumor size for deceased patients is larger than the median tumor size for living patients. THE IQR for the deceased group, starts
+at a higher tumor size and is much larger than the IQR for the living group. We also obsevre that the biggest outliers for tumor size lay in the deceased group.
+
+```{r}
+boxplot(AGE_AT_DIAGNOSIS ~ OS_BOOL, 
+        data = cleaned_df,
+        main = "Overall Survival vs. Age at Diagnosis",
+        xlab = "Overall Survival",
+        ylab = "Age at Diagnosis")
+legend("topleft", c("0 = Living", "1 = Deceased"), cex = 0.7)
+```
+From the boxplot, the median age for the deceased group is around 70 years while the median age for the living group is a little below 60 years. The IQR for the deceased group is at a higher position
+in the graph compared to the IQR for the living group.
 
 
 ```{r}
@@ -66,18 +96,34 @@ ggplot(cleaned_clinical_data, aes(x = factor(GRADE),
 ```
 This plot shows a positive relationship between tumor grade and the proportion of patients experiencing breast cancer recurrence. Specifically, the recurrence rate increases steadily from roughly 13% in Grade 1 tumors to 28% in Grade 2 tumors, and reaches approximately 44% in Grade 3 tumors, demonstrating that a higher tumor grade is associated with a greater recurrence risk.
 
-```{r}
+
+
+```{r fig.width = 12, fig.height = 11.5}
 
 numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
-                                        "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS")]
-
-colnames(numeric_cols) <- c("Tumor Size (mm)", "Pos. Lymph Nodes", "Age at Diagnosis", "TMB")
+                                        "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS", 
+                                        "RFS_MONTHS", "ER_STATUS", "GRADE")]
 pairs(numeric_cols,
       col = ifelse(cleaned_clinical_data$RFS_BOOL == 1, "lightskyblue", "hotpink2"),
       pch = 19,
-      main = "Pairwise Relationships Colored by Recurrence Status")
+      oma = c(5, 4, 5, 4),
+      main = "Pairwise Relationships Colored by Recurrence Status (Pink = No Recurrence, Light Blue = Recurred)",
+      cex.main = 0.9)
 ```
-This plot shows that most factors have a weak linear relationship and are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases (light blue) at elevated values, meaning that they are a much stronger predictor than other factors. 
+This plot shows that most variable groups have heavy overlap, indicating that variables such as age and tumor mutational burden are poor predictors of recurrence. However, panels involving positive lymph nodes and tumor size display a higher concentration of recurrence cases at higher values, suggesting that it's a much stronger predictor than other variables.
+
+```{r fig.width = 12, fig.height = 11.5}
+numeric_cols <- cleaned_clinical_data[, c("TUMOR_SIZE", "LYMPH_NODES_EXAMINED_POSITIVE", 
+                                        "AGE_AT_DIAGNOSIS", "TMB_NONSYNONYMOUS", 
+                                        "OS_MONTHS", "ER_STATUS", "GRADE")]
+pairs(numeric_cols,
+      col = ifelse(cleaned_clinical_data$OS_BOOL == 1, "hotpink2", "lightskyblue"),
+      pch = 19,
+      oma = c(5, 4, 5, 4),
+      main = "Pairwise Relationships Colored by Overall Survival Status (Pink = Deceased, Light Blue = Alive)",
+      cex.main = 0.9)
+```
+This plot shows heavy overlap between survival groups for tumor mutational burden, indicating that variables such as age and tumor mutational burden are poor predictors of recurrence. However, panels involving age at diagnosis, positive lymph nodes, and tumor size display a higher concentration of deceased cases at higher values, suggesting that it's a much stronger predictor than other variables.
 
 
 ```{r}
